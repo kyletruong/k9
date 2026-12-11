@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@cloudflare/vite-plugin": "1.69.1",
+    "@cloudflare/vite-plugin": "2.0.3",
     "@content-collections/core": "0.15.3",
     "@content-collections/vite": "0.3.1",
     "@mdx-js/react": "3.1.1",
