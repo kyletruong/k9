@@ -8,6 +8,8 @@ cd "$(dirname "$0")/.."
 
 source ~/.nvm/nvm.sh
 nvm install "$(cat .node-version)"
+# Node 25+ no longer ships Corepack. Pin the npm release that reads packageManager.
+npm install -g corepack@0.37.0
 corepack enable
 
 # Cursor's shells already have a Node on PATH, so nvm's default alone is not
