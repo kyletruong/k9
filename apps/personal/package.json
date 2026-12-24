@@ -2,9 +2,6 @@
   "name": "personal",
   "private": true,
   "type": "module",
-  "scripts": {
-    "cf-typegen": "cf workers types"
-  },
   "dependencies": {
     "@content-collections/core": "0.15.6",
     "@content-collections/vite": "0.3.2",
@@ -47,7 +44,6 @@
     "typescript": "7.1.2",
     "typst": "0.10.0-8",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "wrangler": "4.177.0"
+    "vite-plus": "catalog:"
   }
 }

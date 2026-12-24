@@ -73,9 +73,8 @@ export default defineConfig({
           input: [
             { auto: true },
             '!dist/**',
-            '!.wrangler/**',
+            '!.cloudflare/**',
             '!.content-collections/**',
-            '!worker-configuration.d.ts',
             '!**/*.tsbuildinfo',
           ],
         },
@@ -87,7 +86,7 @@ export default defineConfig({
       },
       deploy: {
         cache: false,
-        command: 'wrangler deploy',
+        command: 'cf deploy',
         dependsOn: ['build'],
       },
       dev: {
@@ -100,11 +99,11 @@ export default defineConfig({
           input: [
             { auto: true },
             '!**/*.tsbuildinfo',
-            '!worker-configuration.d.ts',
+            '!.cloudflare/**',
             '!.content-collections/**',
           ],
         },
-        command: 'wrangler types && content-collections build',
+        command: 'cf workers types && content-collections build',
       },
     },
   },
