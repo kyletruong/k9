@@ -9,7 +9,7 @@
 .pnpm-store
 .tanstack
 .vinxi
-.wrangler
+.cloudflare
 dist
 dist-ssr
 node_modules

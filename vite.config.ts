@@ -30,7 +30,7 @@ export default defineConfig({
       '**/*.d.ts',
       '**/.content-collections',
       '**/.tanstack',
-      '**/.wrangler',
+      '**/.cloudflare',
       '**/convex/_generated',
       '**/dist',
       '**/node_modules',
@@ -50,7 +50,7 @@ export default defineConfig({
       '**/*.d.ts',
       '**/.content-collections',
       '**/.tanstack',
-      '**/.wrangler',
+      '**/.cloudflare',
       '**/convex/_generated',
       '**/dist',
       '**/node_modules',
@@ -172,6 +172,14 @@ export default defineConfig({
       'unicorn/no-document-cookie': 'warn',
       'unicorn/prefer-node-protocol': 'warn',
       'vitest/no-import-node-test': 'error',
+    },
+  },
+  run: {
+    tasks: {
+      'types:gen': {
+        cache: false,
+        command: 'vp run personal#types:gen',
+      },
     },
   },
 })
