@@ -174,12 +174,4 @@ export default defineConfig({
       'vitest/no-import-node-test': 'error',
     },
   },
-  run: {
-    tasks: {
-      'types:gen': {
-        cache: false,
-        command: 'vp run personal#types:gen',
-      },
-    },
-  },
 })
