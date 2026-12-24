@@ -73,6 +73,7 @@ export default defineConfig({
           input: [
             { auto: true },
             '!dist/**',
+            '!.cloudflare/**',
             '!.wrangler/**',
             '!.content-collections/**',
             '!worker-configuration.d.ts',
@@ -87,7 +88,7 @@ export default defineConfig({
       },
       deploy: {
         cache: false,
-        command: 'wrangler deploy',
+        command: 'cf deploy',
         dependsOn: ['build'],
       },
       dev: {
