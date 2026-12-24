@@ -30,7 +30,7 @@ function RouteComponent() {
       >
         <div className='gap-4 sm:gap-8 flex flex-wrap items-center justify-center'>
           <img
-            src='/pfp-019b8864-ccbe-7f55-a659-cb665252e594.webp'
+            src='/pfp-01a2a678-3538-707e-b9d2-11b32c886fb9.webp'
             alt='Kyle Truong'
             className='sm:size-32 size-28 rounded-full border'
           />
