@@ -9,6 +9,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".content-collections/generated/**/*.ts",
-    "worker-configuration.d.ts"
+    "worker-configuration.d.ts",
+    ".cloudflare/types"
   ]
 }

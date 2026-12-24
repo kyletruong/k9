@@ -123,7 +123,7 @@ function CrtShader() {
 
   const { camera, gl, scene, size } = useThree()
 
-  // oxlint-disable-next-line react-hooks/exhaustive-deps -- intentionally capture initial size only
+  // oxlint-disable-next-line react/memo-dependencies, react-hooks/exhaustive-deps
   const initialSize = useMemo(() => ({ height: size.height, width: size.width }), [])
 
   useEffect(() => {
