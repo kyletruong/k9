@@ -47,7 +47,6 @@
     "typescript": "7.1.2",
     "typst": "0.10.0-8",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "wrangler": "4.177.0"
+    "vite-plus": "catalog:"
   }
 }

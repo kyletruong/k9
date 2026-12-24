@@ -5,11 +5,5 @@
       "content-collections": ["./.content-collections/generated"]
     }
   },
-  "include": [
-    "**/*.ts",
-    "**/*.tsx",
-    ".content-collections/generated/**/*.ts",
-    "worker-configuration.d.ts",
-    ".cloudflare/types"
-  ]
+  "include": ["**/*.ts", "**/*.tsx", ".content-collections/generated/**/*.ts", ".cloudflare/types"]
 }
