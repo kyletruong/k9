@@ -8,9 +8,8 @@ cd "$(dirname "$0")/.."
 
 source ~/.nvm/nvm.sh
 nvm install "$(cat .node-version)"
-# Node 25+ no longer ships Corepack. Pin the npm release that reads packageManager.
-npm install -g corepack@0.37.0
-corepack enable
+npm uninstall -g corepack
+npm install -g "$(node -p "require('./package.json').packageManager")"
 
 # Cursor's shells already have a Node on PATH, so nvm's default alone is not
 # enough; put this Node (and its pnpm/vp) first for every agent shell.
