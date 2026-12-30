@@ -8,7 +8,6 @@ cd "$(dirname "$0")/.."
 
 source ~/.nvm/nvm.sh
 nvm install "$(cat .node-version)"
-npm uninstall -g corepack
 npm install -g "$(node -p "require('./package.json').packageManager")"
 
 # Cursor's shells already have a Node on PATH, so nvm's default alone is not
