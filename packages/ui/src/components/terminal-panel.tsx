@@ -40,7 +40,7 @@ export function TerminalPanel({
           {headerActions}
         </span>
       )}
-      <div className='py-6 px-[2ch]'>{children}</div>
+      <div className='py-6 px-[1.2em]'>{children}</div>
       {footer && (
         <span className='bottom-0 px-2 absolute left-1/2 -translate-x-1/2 translate-y-1/2 bg-background'>
           {footer}

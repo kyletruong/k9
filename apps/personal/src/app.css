@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 @import '@repo/ui/styles/theme.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+@import '@fontsource-variable/geist-mono/wght.css';
 @plugin '@tailwindcss/typography';
 
 @source '../../../packages/ui/src';
@@ -187,12 +190,17 @@
 }
 
 @theme inline {
-  --font-blog: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-blog: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --font-mono:
-    'Berkeley Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    'Berkeley Mono', 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   html,
   body {
     @apply leading-tight;

@@ -5,6 +5,8 @@
   "dependencies": {
     "@content-collections/core": "0.15.6",
     "@content-collections/vite": "0.3.2",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.1",
+    "@fontsource-variable/geist-mono": "6.0.2",
     "@mdx-js/react": "3.2.0",
     "@react-three/fiber": "9.8.2",
     "@repo/ui": "workspace:*",
