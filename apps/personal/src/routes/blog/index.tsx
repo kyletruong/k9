@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useEffect } from 'react'
 
 import { TerminalPanel } from '@repo/ui/components/terminal-panel'
 import { ThemeSwitcher } from '@repo/ui/components/theme-switcher'
+import { loadBlogFont } from '../../lib/blog-font'
 import { formatLsDate } from '../../lib/ls'
 import { getVisiblePosts, isDraft } from '../../lib/posts'
 import { PromptTitle } from '../../lib/prompt-title'
@@ -28,6 +30,8 @@ const Route = createFileRoute('/blog/')({
 })
 
 function RouteComponent() {
+  useEffect(loadBlogFont, [])
+
   const sortedPosts = getVisiblePosts().toSorted((a, b) => b.date.getTime() - a.date.getTime())
 
   return (
@@ -42,14 +46,14 @@ function RouteComponent() {
         <div className='gap-1 flex flex-col'>
           {sortedPosts.map((post) => (
             <div key={post.slug} className='sm:block flex flex-col-reverse'>
-              <span className='sm:mr-[1ch] sm:inline sm:text-base text-xs block leading-none text-muted-foreground'>
+              <span className='sm:mr-[0.6em] sm:inline sm:text-base text-xs block leading-none text-muted-foreground'>
                 {formatLsDate(post.date)}
               </span>
               <Link to='/blog/$slug' params={{ slug: post.slug }} className='hover:underline'>
                 {post.slug}.md
               </Link>
               {import.meta.env.DEV && isDraft(post) ? (
-                <span className='sm:text-xs ml-[1ch] text-[10px] text-muted-foreground uppercase'>
+                <span className='sm:text-xs ml-[0.6em] text-[10px] text-muted-foreground uppercase'>
                   draft
                 </span>
               ) : null}

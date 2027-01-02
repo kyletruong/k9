@@ -4,6 +4,7 @@ import type { ComponentType } from 'react'
 import { TerminalPanel } from '@repo/ui/components/terminal-panel'
 import { ThemeSwitcher } from '@repo/ui/components/theme-switcher'
 import { mdxComponents } from '../../components/mdx-components'
+import { blogFontPreload } from '../../lib/blog-font'
 import { getVisiblePostBySlug } from '../../lib/posts'
 import { PromptTitle } from '../../lib/prompt-title'
 
@@ -32,6 +33,7 @@ const Route = createFileRoute('/blog/$slug')({
     const description = post.description ?? ''
     const image = `https://k9.dev/api/og/blog/${post.slug}`
     return {
+      links: [blogFontPreload],
       meta: [
         { title },
         { content: description, name: 'description' },

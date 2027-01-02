@@ -48,19 +48,6 @@ const Route = createRootRoute({
           rel: 'manifest',
         },
         {
-          href: 'https://fonts.googleapis.com',
-          rel: 'preconnect',
-        },
-        {
-          crossOrigin: 'anonymous',
-          href: 'https://fonts.gstatic.com',
-          rel: 'preconnect',
-        },
-        {
-          href: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Geist+Mono:wght@100..900&display=swap',
-          rel: 'stylesheet',
-        },
-        {
           href: appCss,
           rel: 'stylesheet',
         },
@@ -139,13 +126,13 @@ function RootLayout() {
       />
       <div
         aria-hidden='true'
-        className='top-0 bottom-0 pointer-events-none absolute left-1/2 w-full max-w-[calc(80ch+2rem)] -translate-x-1/2 overflow-hidden'
+        className='top-0 bottom-0 pointer-events-none absolute left-1/2 w-full max-w-[50rem] -translate-x-1/2 overflow-hidden'
       >
         <div className='top-0 bottom-0 left-0 absolute border-l-2 border-dashed border-foreground/20' />
         <div className='top-0 bottom-0 right-0 absolute border-r-2 border-dashed border-foreground/20' />
         <HeaderCube className='top-0 right-0 left-0 absolute hidden h-[20vh] dark:block' />
       </div>
-      <div className='mt-4 relative z-10 mx-auto w-full max-w-[80ch]'>
+      <div className='mt-4 relative z-10 mx-auto w-full max-w-[48rem]'>
         <Outlet />
       </div>
     </main>
