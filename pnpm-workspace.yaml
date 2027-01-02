@@ -16,7 +16,6 @@ onlyBuiltDependencies:
   - workerd
 overrides:
   vite@*: 'catalog:'
-  'vite:peer': '*'
 permissions:
   '@tanstack/devtools-vite':
     skills: false
