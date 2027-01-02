@@ -5,7 +5,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
 import { ThemeProvider } from '@repo/ui/hooks/use-theme'
 import { getThemeInitScript } from '@repo/ui/lib/theme-init'
-import { BouncingCubeScene } from '../components/bouncing-cube'
+import { HeaderCube } from '../components/header-cube'
 
 import appCss from '../app.css?url'
 import katexCss from 'katex/dist/katex.min.css?url'
@@ -143,7 +143,7 @@ function RootLayout() {
       >
         <div className='top-0 bottom-0 left-0 absolute border-l-2 border-dashed border-foreground/20' />
         <div className='top-0 bottom-0 right-0 absolute border-r-2 border-dashed border-foreground/20' />
-        <BouncingCubeScene className='top-0 right-0 left-0 absolute hidden h-[20vh] dark:block' />
+        <HeaderCube className='top-0 right-0 left-0 absolute hidden h-[20vh] dark:block' />
       </div>
       <div className='mt-4 relative z-10 mx-auto w-full max-w-[80ch]'>
         <Outlet />

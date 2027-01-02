@@ -7,7 +7,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 
-const BLOOM = { radius: 0.8, strength: 2, threshold: 0 }
+const BLOOM = { radius: 0.8, strength: 0.6, threshold: 0 }
 const WARP = { x: 0.0, y: 0.0 }
 
 const CRT_SHADER = {
