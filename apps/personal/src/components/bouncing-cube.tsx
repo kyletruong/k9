@@ -1,21 +1,19 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { Mesh } from 'three'
 
 import { cubeColors } from '../lib/color'
 import { CrtShader } from './crt-shader'
 
-function useHydrated() {
-  return useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  )
-}
-
 const CUBE_SIZE = 1.5
 const SPEED = 1.5
 const ROTATION_SPEED = 1.0
+const CUBE_BOUNDING_RADIUS = (CUBE_SIZE * Math.sqrt(3)) / 2
+
+function travelLimit(halfView: number, cameraDistance: number) {
+  const margin = CUBE_BOUNDING_RADIUS * Math.hypot(1, halfView / cameraDistance)
+  return Math.max(0, halfView - margin)
+}
 
 function randomVelocity(speed: number) {
   const minAngle = Math.PI / 6 // ~30 degrees
@@ -32,13 +30,9 @@ function BouncingCube() {
   const { viewport } = useThree()
 
   const bounds = useMemo(() => {
-    const halfCube = CUBE_SIZE / 2
-    return {
-      maxX: viewport.width / 2 - halfCube,
-      maxY: viewport.height / 2 - halfCube,
-      minX: -viewport.width / 2 + halfCube,
-      minY: -viewport.height / 2 + halfCube,
-    }
+    const limitX = travelLimit(viewport.width / 2, viewport.distance)
+    const limitY = travelLimit(viewport.height / 2, viewport.distance)
+    return { maxX: limitX, maxY: limitY, minX: -limitX, minY: -limitY }
   }, [viewport])
 
   const motion = useRef({
@@ -92,31 +86,24 @@ function BouncingCube() {
       position={[0, 0, 0]}
     >
       <boxGeometry args={[CUBE_SIZE, CUBE_SIZE, CUBE_SIZE]} />
-      <meshStandardMaterial color={currentColor} emissive={currentColor} emissiveIntensity={0.3} />
+      <meshStandardMaterial color={currentColor} emissive={currentColor} emissiveIntensity={0.35} />
     </mesh>
   )
 }
 
-function BouncingCubeScene({ className }: { className?: string }) {
-  const hydrated = useHydrated()
-  if (!hydrated) {
-    return <div className={className} />
-  }
-
+function BouncingCubeScene({ active }: { active: boolean }) {
   return (
-    <div className={className}>
-      <Canvas
-        dpr={1}
-        gl={{ alpha: true, antialias: false, premultipliedAlpha: false }}
-        style={{ background: 'transparent', imageRendering: 'pixelated' }}
-      >
-        <ambientLight intensity={0.5} />
-        <spotLight angle={0.15} penumbra={1} position={[10, 10, 10]} />
-        <pointLight position={[-10, -10, -10]} />
-        <BouncingCube />
-        <CrtShader />
-      </Canvas>
-    </div>
+    <Canvas
+      camera={{ fov: 15, position: [0, 0, 28] }}
+      dpr={1}
+      frameloop={active ? 'always' : 'never'}
+      gl={{ alpha: true, antialias: false, premultipliedAlpha: false }}
+      style={{ background: 'transparent', imageRendering: 'pixelated' }}
+    >
+      <directionalLight intensity={6} position={[3, 5, 3]} />
+      <BouncingCube />
+      <CrtShader />
+    </Canvas>
   )
 }
 
