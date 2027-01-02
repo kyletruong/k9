@@ -5,7 +5,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 
 import { ThemeProvider } from '@repo/ui/hooks/use-theme'
 import { getThemeInitScript } from '@repo/ui/lib/theme-init'
-import { BouncingCubeScene } from '../components/bouncing-cube'
+import { RandomWalkScene } from '../components/random-walk-scene'
 
 import appCss from '../app.css?url'
 import katexCss from 'katex/dist/katex.min.css?url'
@@ -132,18 +132,18 @@ const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <main className='px-2 relative min-h-dvh pt-[20vh]'>
+    <main className='px-2 relative min-h-dvh pt-(--header) [--header:20vh] dark:[--header:clamp(10rem,min(28vh,50vw),18rem)]'>
+      <RandomWalkScene />
       <div
         aria-hidden='true'
-        className='right-0 left-0 pointer-events-none absolute top-[20vh] border-t-2 border-dashed border-foreground/20'
+        className='right-0 left-0 pointer-events-none absolute top-(--header) border-t-2 border-dashed border-foreground/20 dark:hidden'
       />
       <div
         aria-hidden='true'
-        className='top-0 bottom-0 pointer-events-none absolute left-1/2 w-full max-w-[calc(80ch+2rem)] -translate-x-1/2 overflow-hidden'
+        className='top-0 bottom-0 pointer-events-none absolute left-1/2 w-full max-w-[calc(80ch+2rem)] -translate-x-1/2 overflow-hidden dark:top-(--header) dark:mask-t-from-[calc(100%-8rem)]'
       >
         <div className='top-0 bottom-0 left-0 absolute border-l-2 border-dashed border-foreground/20' />
         <div className='top-0 bottom-0 right-0 absolute border-r-2 border-dashed border-foreground/20' />
-        <BouncingCubeScene className='top-0 right-0 left-0 absolute hidden h-[20vh] dark:block' />
       </div>
       <div className='mt-4 relative z-10 mx-auto w-full max-w-[80ch]'>
         <Outlet />
