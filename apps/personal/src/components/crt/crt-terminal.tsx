@@ -1,17 +1,18 @@
 import { useEffect, useRef } from 'react'
 
-import { createRandomWalkRenderer, type Frame } from './random-walk-renderer'
+import { createRenderer } from './renderer'
+import { createScreen, type Screen } from './screen'
+import { createTerminal } from './terminal'
 
-const INTRO_SECONDS = 2.6
+const BOOT_SECONDS = 0.9
+const JOLT_SECONDS = 0.25
 const MAX_STEP_SECONDS = 0.05
-const NO_SHOCK = 60
-
-const approach = (from: number, to: number, rate: number, dt: number) =>
-  from + (to - from) * (1 - Math.exp(-rate * dt))
+const MIN_FRAME_MS = 12
+const STILL_SECONDS = 10
 
 function tryCreateRenderer(canvas: HTMLCanvasElement) {
   try {
-    return createRandomWalkRenderer(canvas)
+    return createRenderer(canvas)
   } catch (error) {
     console.warn('Header animation disabled:', error)
     return null
@@ -25,36 +26,29 @@ function animate(canvas: HTMLCanvasElement) {
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const frame: Frame = {
-    hover: 0,
-    intro: 0,
-    pointerX: 0,
-    pointerY: 0,
-    shock: NO_SHOCK,
-    spin: 0,
-    tiltX: 0,
-    tiltY: 0,
-    time: 20,
-  }
-  const goal = { hover: 0, pointerX: 0, pointerY: 0, spin: 0, tiltX: 0, tiltY: 0 }
+  const terminal = createTerminal()
+  let screen: Screen | null = null
+  let time = 0
   let request = 0
   let previous = 0
   let visible = false
 
   const tick = (now: number) => {
+    request = requestAnimationFrame(tick)
+    if (previous && now - previous < MIN_FRAME_MS) {
+      return
+    }
     const dt = previous ? Math.min(Math.max(now - previous, 0) / 1000, MAX_STEP_SECONDS) : 0
     previous = now
-    frame.time += dt
-    frame.shock += dt
-    frame.intro = Math.min(1, frame.intro + dt / INTRO_SECONDS)
-    frame.spin = approach(frame.spin, goal.spin, 4, dt)
-    frame.hover = approach(frame.hover, goal.hover, 4, dt)
-    frame.pointerX = approach(frame.pointerX, goal.pointerX, 8, dt)
-    frame.pointerY = approach(frame.pointerY, goal.pointerY, 8, dt)
-    frame.tiltX = approach(frame.tiltX, goal.tiltX, 3, dt)
-    frame.tiltY = approach(frame.tiltY, goal.tiltY, 3, dt)
-    renderer.render(frame)
-    request = requestAnimationFrame(tick)
+    time += dt
+    if (screen) {
+      terminal.update(dt)
+      renderer.render(terminal.draw(screen, dt), {
+        jolt: Math.max(0, 1 - terminal.sinceRun() / JOLT_SECONDS),
+        power: Math.min(1, time / BOOT_SECONDS),
+        time,
+      })
+    }
   }
 
   const stop = () => {
@@ -67,12 +61,12 @@ function animate(canvas: HTMLCanvasElement) {
 
   const sync = () => {
     stop()
-    if (!visible || !hasSize()) {
+    if (!visible || !screen || !hasSize()) {
       return
     }
     if (reducedMotion.matches) {
-      frame.intro = 1
-      renderer.render({ ...frame, hover: 0, shock: NO_SHOCK, tiltX: 0, tiltY: 0 })
+      terminal.settle()
+      renderer.render(terminal.draw(screen, STILL_SECONDS), { jolt: 0, power: 1, time: 0 })
     } else {
       request = requestAnimationFrame(tick)
     }
@@ -80,7 +74,8 @@ function animate(canvas: HTMLCanvasElement) {
 
   const resizeObserver = new ResizeObserver(() => {
     if (hasSize()) {
-      renderer.resize(canvas.clientWidth, canvas.clientHeight)
+      const grid = renderer.resize(canvas.clientWidth, canvas.clientHeight)
+      screen = createScreen(grid.width, grid.height)
     }
     sync()
   })
@@ -93,9 +88,9 @@ function animate(canvas: HTMLCanvasElement) {
 
   const locate = (event: MouseEvent) => {
     const rect = canvas.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-    return { inside: y >= 0 && y <= rect.height, x, y }
+    const x = (event.clientX - rect.left) / rect.width
+    const y = (event.clientY - rect.top) / rect.height
+    return { inside: x >= 0 && x <= 1 && y >= 0 && y <= 1, x: x * 2 - 1, y: y * 2 - 1 }
   }
 
   const listeners = new AbortController()
@@ -103,37 +98,25 @@ function animate(canvas: HTMLCanvasElement) {
   window.addEventListener(
     'pointermove',
     (event) => {
-      if (event.pointerType !== 'mouse') {
-        return
+      if (event.pointerType === 'mouse' && request) {
+        const { inside, x, y } = locate(event)
+        terminal.lookAt(inside ? x : 0, inside ? y : 0)
       }
-      const { inside, x, y } = locate(event)
-      if (inside) {
-        goal.pointerX = x
-        goal.pointerY = y
-        if (frame.hover < 0.05) {
-          frame.pointerX = x
-          frame.pointerY = y
-        }
-      }
-      goal.hover = inside ? 1 : 0
-      goal.tiltX = (event.clientX / window.innerWidth - 0.5) * 0.12
-      goal.tiltY = (0.5 - event.clientY / window.innerHeight) * 0.06
     },
     options,
   )
   document.documentElement.addEventListener(
     'pointerleave',
     () => {
-      goal.hover = 0
+      terminal.lookAt(0, 0)
     },
     options,
   )
   window.addEventListener(
     'click',
     (event) => {
-      if (request && event.detail > 0 && frame.shock > 0.5 && locate(event).inside) {
-        frame.shock = 0
-        goal.spin += Math.PI / 2
+      if (request && event.detail > 0 && locate(event).inside) {
+        terminal.skip()
       }
     },
     options,
@@ -149,7 +132,7 @@ function animate(canvas: HTMLCanvasElement) {
   }
 }
 
-function RandomWalkScene() {
+function CrtTerminal({ className }: { className: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -188,13 +171,7 @@ function RandomWalkScene() {
     }
   }, [])
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden='true'
-      className='inset-x-0 top-0 pointer-events-none absolute hidden h-(--header) w-full dark:block'
-    />
-  )
+  return <canvas ref={canvasRef} aria-hidden='true' className={className} />
 }
 
-export { RandomWalkScene }
+export { CrtTerminal }
